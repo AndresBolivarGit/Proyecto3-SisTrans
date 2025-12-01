@@ -1,0 +1,682 @@
+{
+	"info": {
+		"_postman_id": "55531a0e-e04f-433a-9f3c-27fa5ac5bd78",
+		"name": "Sistrans P3",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47849182",
+		"_collection_link": "https://andresbolivar-8039190.postman.co/workspace/Andres-Bolivar's-Workspace~2e27713d-e462-4897-878f-59205831d640/collection/47849182-55531a0e-e04f-433a-9f3c-27fa5ac5bd78?action=share&source=collection_link&creator=47849182"
+	},
+	"item": [
+		{
+			"name": "RF1 - Registrar Usuario",
+			"item": [
+				{
+					"name": "Registrar Usuario Sin Tarjeta (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 11,\r\n  \"cedula\": 1010000011,\r\n  \"nombre\": \"Andrea López\",\r\n  \"correo\": \"andrea.lopez@example.com\",\r\n  \"celular\": \"3102000011\",\r\n  \"tarjetas\": []\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"servicios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Usuario Con tarjeta (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 12,\r\n  \"cedula\": 1010000012,\r\n  \"nombre\": \"Carlos Ramírez\",\r\n  \"correo\": \"carlos.ramirez@example.com\",\r\n  \"celular\": \"3128000012\",\r\n  \"tarjetas\": [\r\n    {\r\n      \"id_tarjeta\": 3,\r\n      \"numero\": \"4111111111111212\",\r\n      \"nombre_tarjeta\": \"Visa Oro\",\r\n      \"fecha_vencimiento\": \"2029-06-30T00:00:00.000+00:00\",\r\n      \"codigo_seguridad\": \"222\"\r\n    }\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"servicios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cedula duplicada (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 13,\r\n  \"cedula\": 1010000012,\r\n  \"nombre\": \"Carlos Ramírez\",\r\n  \"correo\": \"carlos.ramirez@example.com\",\r\n  \"celular\": \"3128000012\",\r\n  \"tarjetas\": [\r\n    {\r\n      \"id_tarjeta\": 3,\r\n      \"numero\": \"4111111111111212\",\r\n      \"nombre_tarjeta\": \"Visa Oro\",\r\n      \"fecha_vencimiento\": \"2029-06-30T00:00:00.000+00:00\",\r\n      \"codigo_seguridad\": \"222\"\r\n    }\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"servicios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Correo duplicado (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 13,\r\n  \"cedula\": 1010000013,\r\n  \"nombre\": \"Carlos Ramírez\",\r\n  \"correo\": \"carlos.ramirez@example.com\",\r\n  \"celular\": \"3128000012\",\r\n  \"tarjetas\": [\r\n    {\r\n      \"id_tarjeta\": 3,\r\n      \"numero\": \"4111111111111212\",\r\n      \"nombre_tarjeta\": \"Visa Oro\",\r\n      \"fecha_vencimiento\": \"2029-06-30T00:00:00.000+00:00\",\r\n      \"codigo_seguridad\": \"222\"\r\n    }\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"servicios"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RF2 - Registrar Conductor",
+			"item": [
+				{
+					"name": "Registrar Conductor CON Tarjeta (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 13,\r\n  \"cedula\": 1010000013,\r\n  \"nombre\": \"Pedro Suárez\",\r\n  \"correo\": \"pedro.suarez@example.com\",\r\n  \"celular\": \"3008200013\",\r\n  \"rol\": \"CONDUCTOR\",\r\n  \"tarjetas\": [\r\n    {\r\n      \"id_tarjeta\": 3,\r\n      \"numero\": \"4111111111111313\",\r\n      \"nombre_tarjeta\": \"Visa Platinum\",\r\n      \"fecha_vencimiento\": \"2028-07-30T00:00:00.000+00:00\",\r\n      \"codigo_seguridad\": \"313\"\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/conductores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"conductores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Conductor SIN Tarjeta (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 14,\r\n  \"cedula\": 1010000014,\r\n  \"nombre\": \"Santiago Herrera\",\r\n  \"correo\": \"santiago.herrera@example.com\",\r\n  \"celular\": \"3008200014\",\r\n  \"rol\": \"CONDUCTOR\",\r\n  \"tarjetas\": []\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/conductores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"conductores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cedula duplicada (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 15,\r\n  \"cedula\": 1010000014,\r\n  \"nombre\": \"Santiago Herrera\",\r\n  \"correo\": \"santiago.herreraa@example.com\",\r\n  \"celular\": \"3008200014\",\r\n  \"rol\": \"CONDUCTOR\",\r\n  \"tarjetas\": []\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/conductores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"conductores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ID duplicado (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 14,\r\n  \"cedula\": 1010000015,\r\n  \"nombre\": \"Santiago Herrera\",\r\n  \"correo\": \"santiago.herrera@example.com\",\r\n  \"celular\": \"3008200014\",\r\n  \"rol\": \"CONDUCTOR\",\r\n  \"tarjetas\": []\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/usuarios/conductores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"usuarios",
+								"conductores"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RF3 - Registrar vehiculo",
+			"item": [
+				{
+					"name": "Registar Vehiculo CONFORT (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 11,\r\n  \"placa\": \"LMN123\",\r\n  \"tipo\": \"carro\",\r\n  \"marca\": \"Kia\",\r\n  \"modelo\": 2022,\r\n  \"color\": \"Rojo\",\r\n  \"ciudad_placa\": \"Bogotá\",\r\n  \"capacidad_pasajero\": 4,\r\n  \"nivel_transporte\": \"CONFORT\",\r\n  \"cedula_dueno\": 1010000013\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/vehiculos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"vehiculos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registar Vehiculo LARGE (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 12,\r\n  \"placa\": \"PPP123\",\r\n  \"tipo\": \"camioneta\",\r\n  \"marca\": \"Chevrolet\",\r\n  \"modelo\": 2020,\r\n  \"color\": \"Negro\",\r\n  \"ciudad_placa\": \"Medellín\",\r\n  \"capacidad_pasajero\": 7,\r\n  \"nivel_transporte\": \"CONFORT\",\r\n  \"cedula_dueno\": 1010000013\r\n}\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/vehiculos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"vehiculos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Falta ID (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"placa\": \"QQQ888\",\r\n  \"tipo\": \"carro\",\r\n  \"marca\": \"Mazda\",\r\n  \"modelo\": 2021,\r\n  \"color\": \"Blanco\",\r\n  \"ciudadPlaca\": \"Cali\",\r\n  \"capacidadPasajero\": 4,\r\n  \"cedulaDueno\": 1010000013\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/vehiculos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"vehiculos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario no es conductor (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 13,\r\n  \"placa\": \"RRR999\",\r\n  \"tipo\": \"carro\",\r\n  \"marca\": \"Renault\",\r\n  \"modelo\": 2019,\r\n  \"color\": \"Azul\",\r\n  \"ciudad_placa\": \"Bogotá\",\r\n  \"capacidad_pasajero\": 4,\r\n  \"cedula_dueno\": 1010000001\r\n}\r\n\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/vehiculos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"vehiculos"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RF4 - Crear Disponibilidad",
+			"item": [
+				{
+					"name": "Crear Disponibilidad (Exito)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 11,\r\n  \"cedula_conductor\": 1010000013,\r\n  \"placa_vehiculo\": \"LMN123\",\r\n  \"dia\": \"2025-02-01T00:00:00.000+00:00\",\r\n  \"franja_horaria\": \"MANANA\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\":\"DISPONIBLE\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Disponibilidad (Exito) Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 12,\r\n  \"cedula_conductor\": 1010000002,\r\n  \"placa_vehiculo\": \"AAA111\",\r\n  \"dia\": \"2025-02-02T00:00:00.000Z\",\r\n  \"franja_horaria\": \"20:00-22:00\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\": \"DISPONIBLE\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario Invalido (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 11,\r\n  \"cedula_conductor\": 1010000013,\r\n  \"placa_vehiculo\": \"LMN123\",\r\n  \"dia\": \"2025-02-01T00:00:00.000+00:00\",\r\n  \"franja_horaria\": \"MANANA\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\":\"DISPONIBLE\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Id Duplicado (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 11,\r\n  \"cedula_conductor\": 1010000013,\r\n  \"placa_vehiculo\": \"LMN123\",\r\n  \"dia\": \"2025-02-01T00:00:00.000+00:00\",\r\n  \"franja_horaria\": \"MANANA\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\":\"DISPONIBLE\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Vehículo de otro dueño (Error)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 12,\r\n  \"cedula_conductor\": 1010000002,\r\n  \"placa_vehiculo\": \"LMN123\",\r\n  \"dia\": \"2025-02-01T00:00:00.000+00:00\",\r\n  \"franja_horaria\": \"MANANA\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\":\"DISPONIBLE\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RF5 - Modificar Disponibilidad",
+			"item": [
+				{
+					"name": "Modificar Disponibilidad (Exito)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 1,\r\n  \"cedula_conductor\": 1010000002,\r\n  \"placa_vehiculo\": \"AAA111\",\r\n  \"dia\": \"2025-02-02T00:00:00.000+00:00\",\r\n  \"franja_horaria\": \"10:00-14:00\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\": \"DISPONIBLE\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Intentar cambiar de vehiculo (error)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 1,\r\n  \"cedula_conductor\": 1010000002,\r\n  \"placa_vehiculo\": \"ZZZ999\",\r\n  \"dia\": \"2025-02-02T00:00:00.000+00:00\",\r\n  \"franja_horaria\": \"10:00-14:00\",\r\n  \"tipo_transporte\": \"TRANSPORTE_PASAJEROS\",\r\n  \"estado\": \"DISPONIBLE\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/disponibilidades/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"disponibilidades",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RF6 -",
+			"item": []
+		},
+		{
+			"name": "RF7 -",
+			"item": []
+		},
+		{
+			"name": "RFC1 - Historial de servicios",
+			"item": [
+				{
+					"name": "Historial de servicios por usuario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/servicios/usuario/1010000001\n",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"servicios",
+								"usuario",
+								"1010000001\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RFC2 - Top Conductores",
+			"item": [
+				{
+					"name": "Top Conductores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/mongo/top-conductores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"mongo",
+								"top-conductores"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RFC3 -",
+			"item": []
+		}
+	]
+}
